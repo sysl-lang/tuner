@@ -5,10 +5,10 @@
 // directory up.
 package {
   name    = "tuner"
-  version = "0.1.10"
+  version = "0.1.11"
 
   // The release every coordinate below was built against.
-  sysl = "0.10.0"
+  sysl = "0.19.0"
 }
 
 // **syslUI is named directly even though syslui-sdl brings it**: the driver asks for an older one,
@@ -18,7 +18,7 @@ package {
 dependencies {
   skitter    { git = "github.com/sysl-lang/skitter",    version = "0.4.0" }
   syslui    { git = "github.com/sysl-lang/syslui",     version = "0.2.8" }
-  syslui-sdl { git = "github.com/sysl-lang/syslui-sdl", version = "0.2.36" }
+  syslui-sdl { git = "github.com/sysl-lang/syslui-sdl", version = "0.2.37" }
   sdl3       { git = "github.com/sysl-lang/sdl3",       version = "0.3.28" }
   pitch      { git = "github.com/sysl-lang/pitch",      version = "0.1.4" }
 }

@@ -78,4 +78,4 @@ cv.circle(CX, CY, 36.0)
 cv.fill()
 
 if !s.write_png("icon.png")
-    print("could not write icon.png")
+    println("could not write icon.png")
