@@ -16,6 +16,7 @@
 import sh.sysl.ui_sdl.{app, run}
 import sh.sysl.sdl3.{AudioStream, init_audio, open_recording_stream, error}
 import sysl.env
+import sysl.log
 import sysl.math.Float
 import sysl.text.{Search, parse_real}
 import tuner.{Model, Pipeline, RATE, hundredths, model, pipeline, screen, tenths}
@@ -147,8 +148,11 @@ start() -> i32
     val m = model(env.get("TUNER_DETECTION") == Some("open"))
     val l: &Listener = Listener(Waiting, pipeline(), [0.0; 4096], 0)
 
-    run(app("Tuner", () -> screen(m), () -> 0x12141C, WANTED_W, WANTED_H, on_frame = dt -> listen(l, m, dt)))
-    0
+    run(app("Tuner", () -> screen(m), () -> 0x12141C, WANTED_W, WANTED_H, on_frame = dt -> listen(l, m, dt))) match
+        Ok(_) -> 0
+        Err(why) ->
+            log.error(why, [])
+            1
 end start
 
 @export("SDL_main")
